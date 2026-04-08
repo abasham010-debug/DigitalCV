@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Andy Basham — Digital CV</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue-50: #E6F1FB;
+    --blue-100: #B5D4F4;
+    --blue-200: #85B7EB;
+    --blue-400: #378ADD;
+    --blue-600: #185FA5;
+    --blue-800: #0C447C;
+    --blue-900: #042C53;
+    --teal-50: #E1F5EE;
+    --teal-100: #9FE1CB;
+    --teal-200: #5DCAA5;
+    --teal-400: #1D9E75;
+    --teal-600: #0F6E56;
+    --teal-800: #085041;
+    --gray-50: #F8F9FA;
+    --gray-100: #F1EFE8;
+    --gray-200: #D3D1C7;
+    --gray-600: #5F5E5A;
+    --gray-900: #1a1a1a;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--gray-900);
+    color: #fff;
+    overflow-x: hidden;
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(26,26,26,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(55,138,221,0.15);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 58px;
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 18px;
+    background: linear-gradient(135deg, var(--blue-200), var(--teal-200));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 13px; font-weight: 400; color: rgba(255,255,255,0.55);
+    text-decoration: none; letter-spacing: 0.05em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--teal-200); }
+  .nav-cta {
+    background: linear-gradient(135deg, var(--blue-600), var(--teal-600));
+    color: #fff; border: none; padding: 8px 18px; border-radius: 6px;
+    font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+    cursor: pointer; transition: opacity 0.2s; text-decoration: none;
+    display: inline-block;
+  }
+  .nav-cta:hover { opacity: 0.85; }
+
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 100px 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(55,138,221,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -100px; left: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(29,158,117,0.10) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-inner { max-width: 1100px; margin: 0 auto; width: 100%; position: relative; z-index: 1; }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(55,138,221,0.12);
+    border: 1px solid rgba(55,138,221,0.3);
+    color: var(--blue-200);
+    font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 6px 14px; border-radius: 4px; margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: clamp(48px, 8vw, 88px);
+    line-height: 1.0; margin-bottom: 0.4em;
+    background: linear-gradient(135deg, #fff 30%, var(--blue-200) 70%, var(--teal-200));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .hero-role {
+    font-size: clamp(18px, 3vw, 24px); font-weight: 300;
+    color: rgba(255,255,255,0.6); margin-bottom: 1.5rem; line-height: 1.4;
+  }
+  .hero-role strong { color: var(--teal-200); font-weight: 500; }
+  .hero-summary {
+    max-width: 600px; font-size: 16px; font-weight: 300; line-height: 1.8;
+    color: rgba(255,255,255,0.65); margin-bottom: 2.5rem;
+  }
+  .hero-stats { display: flex; gap: 2.5rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
+  .stat { border-left: 2px solid var(--teal-400); padding-left: 1rem; }
+  .stat-num {
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 28px;
+    background: linear-gradient(135deg, var(--blue-200), var(--teal-200));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .stat-label { font-size: 12px; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 2px; }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--blue-600), var(--teal-600));
+    color: #fff; border: none; padding: 12px 28px; border-radius: 6px;
+    font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500;
+    cursor: pointer; transition: opacity 0.2s; text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { opacity: 0.85; }
+  .btn-outline {
+    background: transparent; color: rgba(255,255,255,0.7);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 12px 28px; border-radius: 6px;
+    font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500;
+    cursor: pointer; transition: all 0.2s; text-decoration: none; display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--teal-200); color: var(--teal-200); }
+  .hero-badge {
+    position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+    width: 260px; height: 260px;
+    border: 1px solid rgba(55,138,221,0.2); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; text-align: center;
+  }
+  .hero-badge::before {
+    content: ''; position: absolute; inset: 16px;
+    border: 1px solid rgba(29,158,117,0.2); border-radius: 50%;
+  }
+  .hero-initials {
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 52px;
+    background: linear-gradient(135deg, var(--blue-200), var(--teal-200));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    position: relative; z-index: 1;
+  }
+  .hero-location {
+    font-size: 12px; color: rgba(255,255,255,0.4); letter-spacing: 0.05em;
+    text-transform: uppercase; margin-top: 8px; position: relative; z-index: 1;
+  }
+
+  section { padding: 6rem 2rem; max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--teal-200); margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: clamp(28px, 4vw, 42px);
+    margin-bottom: 3rem; line-height: 1.1;
+  }
+  .section-divider { border: none; border-top: 1px solid rgba(255,255,255,0.06); margin: 0 2rem; }
+
+  .expertise-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; overflow: hidden;
+  }
+  .expertise-item {
+    background: var(--gray-900); padding: 1.5rem; transition: background 0.2s;
+  }
+  .expertise-item:hover { background: rgba(55,138,221,0.05); }
+  .expertise-icon { font-size: 20px; margin-bottom: 0.75rem; }
+  .expertise-name { font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.9); line-height: 1.4; }
+
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .skill-item { margin-bottom: 1rem; }
+  .skill-header { display: flex; justify-content: space-between; margin-bottom: 6px; }
+  .skill-name { font-size: 14px; font-weight: 400; color: rgba(255,255,255,0.8); }
+  .skill-pct { font-size: 13px; color: var(--blue-200); font-weight: 500; }
+  .skill-bar-bg { height: 3px; background: rgba(255,255,255,0.08); border-radius: 2px; overflow: hidden; }
+  .skill-bar-fill {
+    height: 100%; border-radius: 2px;
+    background: linear-gradient(90deg, var(--blue-400), var(--teal-400));
+    width: 0%; transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .timeline { position: relative; }
+  .timeline::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px;
+    background: linear-gradient(to bottom, var(--blue-600), var(--teal-600), transparent);
+  }
+  .timeline-item {
+    position: relative; padding: 0 0 3rem 2.5rem;
+    opacity: 0; transform: translateX(-20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .timeline-item.visible { opacity: 1; transform: translateX(0); }
+  .timeline-dot {
+    position: absolute; left: -5px; top: 6px;
+    width: 11px; height: 11px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue-400), var(--teal-400));
+    border: 2px solid var(--gray-900);
+  }
+  .timeline-period {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--teal-200); margin-bottom: 4px;
+  }
+  .timeline-company { font-size: 12px; color: rgba(255,255,255,0.4); margin-bottom: 6px; }
+  .timeline-role {
+    font-family: 'Syne', sans-serif; font-weight: 600; font-size: 18px;
+    color: #fff; margin-bottom: 0.75rem; line-height: 1.3;
+  }
+  .timeline-highlights { list-style: none; }
+  .timeline-highlights li {
+    font-size: 14px; color: rgba(255,255,255,0.6); padding: 4px 0;
+    padding-left: 1rem; position: relative; line-height: 1.6;
+  }
+  .timeline-highlights li::before { content: '→'; position: absolute; left: 0; color: var(--teal-400); font-size: 12px; }
+  .timeline-badge {
+    display: inline-block; margin-top: 10px;
+    background: rgba(29,158,117,0.12); border: 1px solid rgba(29,158,117,0.25);
+    color: var(--teal-200); font-size: 11px; font-weight: 500; letter-spacing: 0.05em;
+    padding: 3px 10px; border-radius: 4px;
+  }
+
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+  .project-card {
+    background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px; padding: 1.5rem; transition: border-color 0.2s, transform 0.2s;
+  }
+  .project-card:hover { border-color: rgba(55,138,221,0.25); transform: translateY(-2px); }
+  .project-icon {
+    width: 40px; height: 40px; border-radius: 8px; margin-bottom: 1rem;
+    background: linear-gradient(135deg, rgba(55,138,221,0.15), rgba(29,158,117,0.15));
+    border: 1px solid rgba(55,138,221,0.2);
+    display: flex; align-items: center; justify-content: center; font-size: 18px;
+  }
+  .project-title { font-family: 'Syne', sans-serif; font-weight: 600; font-size: 16px; margin-bottom: 0.5rem; }
+  .project-desc { font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.7; }
+
+  .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .testimonial-card {
+    background: rgba(55,138,221,0.04); border: 1px solid rgba(55,138,221,0.12);
+    border-radius: 12px; padding: 1.75rem;
+  }
+  .quote-mark {
+    font-family: 'Syne', sans-serif; font-size: 48px; font-weight: 800;
+    line-height: 1; color: var(--blue-800); margin-bottom: 0.5rem;
+  }
+  .testimonial-text { font-size: 14px; line-height: 1.8; color: rgba(255,255,255,0.7); font-style: italic; margin-bottom: 1.25rem; }
+  .testimonial-author { font-size: 13px; font-weight: 500; color: var(--blue-200); }
+  .testimonial-role { font-size: 12px; color: rgba(255,255,255,0.35); margin-top: 2px; }
+
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .about-text { font-size: 15px; line-height: 1.9; color: rgba(255,255,255,0.65); }
+  .hobbies-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .hobby-chip {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px; padding: 12px 16px;
+    font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.7);
+    display: flex; align-items: center; gap: 8px; transition: border-color 0.2s;
+  }
+  .hobby-chip:hover { border-color: rgba(29,158,117,0.3); color: var(--teal-200); }
+
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .edu-item { border: 1px solid rgba(255,255,255,0.07); border-radius: 10px; padding: 1.25rem; }
+  .edu-year { font-size: 12px; color: var(--blue-200); font-weight: 500; letter-spacing: 0.05em; margin-bottom: 4px; }
+  .edu-name { font-family: 'Syne', sans-serif; font-weight: 600; font-size: 15px; margin-bottom: 2px; }
+  .edu-sub { font-size: 13px; color: rgba(255,255,255,0.4); }
+  .cert-list { display: flex; flex-wrap: wrap; gap: 10px; }
+  .cert-badge {
+    background: rgba(55,138,221,0.08); border: 1px solid rgba(55,138,221,0.2);
+    color: var(--blue-200); font-size: 12px; font-weight: 500; letter-spacing: 0.04em;
+    padding: 6px 14px; border-radius: 6px;
+  }
+
+  .contact-section {
+    background: linear-gradient(135deg, rgba(55,138,221,0.08), rgba(29,158,117,0.08));
+    border: 1px solid rgba(55,138,221,0.15); border-radius: 16px; padding: 3rem;
+    text-align: center; margin: 0 2rem 4rem;
+  }
+  .contact-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 32px; margin-bottom: 0.75rem; }
+  .contact-sub { font-size: 16px; color: rgba(255,255,255,0.5); margin-bottom: 2rem; }
+  .contact-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .contact-link {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 20px; border-radius: 8px;
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.7); font-size: 14px; text-decoration: none; transition: all 0.2s;
+  }
+  .contact-link:hover { background: rgba(55,138,221,0.1); border-color: rgba(55,138,221,0.3); color: var(--blue-200); }
+
+  @media (max-width: 768px) {
+    .hero-badge { display: none; }
+    .skills-grid, .about-grid, .edu-grid { grid-template-columns: 1fr; }
+    nav .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Andy Basham</div>
+  <ul class="nav-links">
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <a href="#" class="nav-cta" onclick="downloadCV()">Download CV</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Open to opportunities · Birmingham, UK</div>
+    <h1>Andy<br>Basham</h1>
+    <p class="hero-role">Tech Talent Acquisition · <strong>13+ Years</strong> Building High-Growth Teams</p>
+    <p class="hero-summary">Commercially driven talent professional specialising in scaling SaaS organisations. From FTSE 250 to fast-growth start-ups — I connect exceptional tech talent with companies that need them most.</p>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">13+</div><div class="stat-label">Years experience</div></div>
+      <div class="stat"><div class="stat-num">100+</div><div class="stat-label">Direct hires</div></div>
+      <div class="stat"><div class="stat-num">£225k</div><div class="stat-label">Agency fees saved</div></div>
+      <div class="stat"><div class="stat-num">115</div><div class="stat-label">Headcount scaled</div></div>
+    </div>
+    <div class="hero-actions">
+      <a href="#experience" class="btn-primary">View my journey</a>
+      <a href="#about" class="btn-outline">About me</a>
+    </div>
+    <div class="hero-badge">
+      <div class="hero-initials">AB</div>
+      <div class="hero-location">Birmingham · UK</div>
+    </div>
+  </div>
+</div>
+
+<hr class="section-divider">
+
+<section id="expertise">
+  <div class="section-label">What I bring</div>
+  <div class="section-title">Core expertise</div>
+  <div class="expertise-grid">
+    <div class="expertise-item"><div class="expertise-icon">🎯</div><div class="expertise-name">Talent Acquisition Strategy & Workforce Planning</div></div>
+    <div class="expertise-item"><div class="expertise-icon">🚀</div><div class="expertise-name">High-Growth SaaS Scaling</div></div>
+    <div class="expertise-item"><div class="expertise-icon">🔧</div><div class="expertise-name">ATS Optimisation (Workable & SaaS Platforms)</div></div>
+    <div class="expertise-item"><div class="expertise-icon">📊</div><div class="expertise-name">Recruitment Analytics & KPI Reporting</div></div>
+    <div class="expertise-item"><div class="expertise-icon">🤝</div><div class="expertise-name">Stakeholder & Executive Partnering</div></div>
+    <div class="expertise-item"><div class="expertise-icon">🧭</div><div class="expertise-name">Direct Sourcing & Talent Mapping</div></div>
+    <div class="expertise-item"><div class="expertise-icon">💰</div><div class="expertise-name">Agency Reduction & Cost Management</div></div>
+    <div class="expertise-item"><div class="expertise-icon">🏛️</div><div class="expertise-name">Structured Interview & Unbiased Scoring Frameworks</div></div>
+    <div class="expertise-item"><div class="expertise-icon">🎓</div><div class="expertise-name">Employer Branding & Early Careers Pipelines</div></div>
+  </div>
+
+  <div style="margin-top: 4rem;">
+    <div class="section-label">Tools & platforms</div>
+    <div class="section-title" style="margin-bottom: 2rem;">Skills</div>
+    <div class="skills-grid" id="skillsGrid">
+      <div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">LinkedIn Recruiter & Boolean Search</span><span class="skill-pct">98%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" data-pct="98"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">Workable ATS</span><span class="skill-pct">95%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" data-pct="95"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">Direct Sourcing Strategies</span><span class="skill-pct">95%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" data-pct="95"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">Stakeholder Management</span><span class="skill-pct">93%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" data-pct="93"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">Metaview (AI Interview Notes)</span><span class="skill-pct">88%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" data-pct="88"></div></div></div>
+      </div>
+      <div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">Recruitment Analytics & Reporting</span><span class="skill-pct">90%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" data-pct="90"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">Skills Gap Analysis</span><span class="skill-pct">88%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" data-pct="88"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">Agency & Vendor Management</span><span class="skill-pct">92%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" data-pct="92"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">Competency-Based Interviewing</span><span class="skill-pct">93%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" data-pct="93"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">360 Agency Recruitment</span><span class="skill-pct">90%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" data-pct="90"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section id="experience">
+  <div class="section-label">Career journey</div>
+  <div class="section-title">Experience</div>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">Sep 2025 — Present</div>
+      <div class="timeline-company">Pinewood.AI · Automotive SaaS</div>
+      <div class="timeline-role">Talent Acquisition Specialist</div>
+      <ul class="timeline-highlights">
+        <li>Partner with senior leadership to identify hiring needs across technical and commercial functions</li>
+        <li>Manage full recruitment lifecycle from role scoping through to onboarding</li>
+        <li>Delivering direct sourcing via LinkedIn Recruiter, referrals, job boards and talent communities</li>
+        <li>Optimise Workable ATS with templates, structured interview toolkits and unbiased scoring</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">May 2022 — Sep 2025</div>
+      <div class="timeline-company">Mercury · SaaS ATS Provider</div>
+      <div class="timeline-role">Talent Acquisition Lead</div>
+      <ul class="timeline-highlights">
+        <li>Single-handedly scaled organisation from 60 → 175 employees in two years</li>
+        <li>Delivered 100+ direct hires with ~90% direct sourcing ratio</li>
+        <li>Reduced agency reliance from 50% to 20%, saving an estimated £150k–£225k in fees</li>
+        <li>Filled roles including Software Engineers, QA, Architects, Product Owners, Data Engineers</li>
+        <li>Engaged with Birmingham & Coventry universities to build a graduate hiring pipeline</li>
+      </ul>
+      <span class="timeline-badge">Most impactful role</span>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">Nov 2021 — May 2022</div>
+      <div class="timeline-company">Clarion Chase</div>
+      <div class="timeline-role">Principal Consultant</div>
+      <ul class="timeline-highlights">
+        <li>Delivered IT contract and permanent placements while supporting revenue growth initiatives</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">Oct 2014 — Jul 2021</div>
+      <div class="timeline-company">Crimson Ltd · IT Recruitment Consultancy</div>
+      <div class="timeline-role">New Business Dev & Contract Consultant</div>
+      <ul class="timeline-highlights">
+        <li>Generated 24 new client accounts across permanent and contract recruitment</li>
+        <li>Secured three Microsoft Dynamics CRM & SharePoint consultancy clients</li>
+        <li>Managed an average of 13 contractors across 6 clients at 13% margin</li>
+        <li>Delivered £60,000 permanent revenue despite a contract-focused remit</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">Oct 2013 — Oct 2014</div>
+      <div class="timeline-company">GSA Techsource</div>
+      <div class="timeline-role">IT Recruitment Consultant</div>
+      <ul class="timeline-highlights">
+        <li>Delivered contract IT recruitment across public and private sector markets</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">2007 — 2013</div>
+      <div class="timeline-company">CEVA Logistics · Wragge & Co · CSCM IT Solutions · Inforalgo IT</div>
+      <div class="timeline-role">IT Support & Technical Roles</div>
+      <ul class="timeline-highlights">
+        <li>Progressed through IT support roles from helpdesk to 2nd line across logistics, legal and tech sectors</li>
+        <li>Built a strong technical foundation that informs deep understanding of tech roles today</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section id="projects">
+  <div class="section-label">Impact & initiatives</div>
+  <div class="section-title">Key projects</div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-icon">📋</div>
+      <div class="project-title">Assessment Day Programme</div>
+      <div class="project-desc">Designed and ran structured assessment days for entry-level roles, creating a scalable framework for volume hiring that reduced time-to-hire and improved candidate quality.</div>
+    </div>
+    <div class="project-card">
+      <div class="project-icon">✨</div>
+      <div class="project-title">Onboarding Experience Overhaul</div>
+      <div class="project-desc">Analysed new starter feedback to identify pain points in the onboarding journey. Implemented improvements in collaboration with the People team, significantly improving first-90-days experience.</div>
+    </div>
+    <div class="project-card">
+      <div class="project-icon">🔍</div>
+      <div class="project-title">Skills Gap Analysis Workshops</div>
+      <div class="project-desc">Facilitated sessions with hiring managers to map current team capabilities against business goals, identifying gaps and informing workforce planning and succession strategies.</div>
+    </div>
+    <div class="project-card">
+      <div class="project-icon">🎓</div>
+      <div class="project-title">University Graduate Pipeline</div>
+      <div class="project-desc">Built partnerships with Birmingham and Coventry universities to create a sustainable early-careers pipeline, reducing reliance on costly external agencies for junior hiring.</div>
+    </div>
+    <div class="project-card">
+      <div class="project-icon">📚</div>
+      <div class="project-title">Lunch & Learn + Mentorship Programme</div>
+      <div class="project-desc">Initiated an internal Lunch & Learn series and mentorship/leadership programme in collaboration with HR, boosting employee engagement and internal mobility.</div>
+    </div>
+    <div class="project-card">
+      <div class="project-icon">💡</div>
+      <div class="project-title">ATS Training & Adoption</div>
+      <div class="project-desc">Ran internal training sessions on ATS best practices, helping employees understand recruitment workflows — with the added benefit of improving empathy for customers as an ATS provider.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section id="testimonials">
+  <div class="section-label">Kind words</div>
+  <div class="section-title">Recommendations</div>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+
+    <div class="testimonial-card">
+      <div class="quote-mark">"</div>
+      <p class="testimonial-text">Andy is exceptional! He embodies honesty, integrity, and reliability, consistently going the extra mile to assist. Andy is a genuinely nice person who truly cares about his clients and their success. After placement, he maintained regular contact to ensure everything was going smoothly, providing swift and helpful support.</p>
+      <div class="testimonial-author">Will Moloney</div>
+      <div class="testimonial-role">Tesla · Ex-Apple · Customer Experience & Hyper Growth Operations</div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="quote-mark">"</div>
+      <p class="testimonial-text">Across my career in IT, I have dealt with many different recruiters. Hands down, Andy is the best I have worked with. Andy brings honesty, integrity, reliability and a large dose of expertise to a sector that sometimes lacks those skills. I recommend Andy to any individual or company looking for a recruiter who stands out from the crowd and delivers.</p>
+      <div class="testimonial-author">Neil Burman</div>
+      <div class="testimonial-role">Chief Technology Officer</div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="quote-mark">"</div>
+      <p class="testimonial-text">Andy knows his stuff and looks after his team and his customers with true professionalism. He is particularly good at sourcing the right people for your cultural fit.</p>
+      <div class="testimonial-author">Martin Sadler</div>
+      <div class="testimonial-role">IT Leader, Author & Speaker</div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="quote-mark">"</div>
+      <p class="testimonial-text">Andy placed me into a contract and kept me updated with all the steps and didn't mind my many questions. Once placed he made sure he kept in regular contact to check all was going well and was very quick and helpful responding to questions and problems I raised.</p>
+      <div class="testimonial-author">Gary Watson</div>
+      <div class="testimonial-role">Head of Data & Data Platforms Leader · Enterprise Data Strategy</div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="quote-mark">"</div>
+      <p class="testimonial-text">Andy was quick to understand my brief for a CTO — he listened (ah, such a rare skill!) to my outline of the business and the requirement and quickly delivered a selection of excellent candidates. Everyone I spoke to through Crimson was well-briefed and professional.</p>
+      <div class="testimonial-author">Liz Whitaker</div>
+      <div class="testimonial-role">Bestselling Author · The Power of Personal</div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="quote-mark">"</div>
+      <p class="testimonial-text">Andy is a super consultant to deal with. He takes the time and effort to understand the company he is recruiting for and the role in question, and also to get to know the candidates he is working with. I really appreciate the regular check-ins, keeping up to date during the contract duration, not just at start and end.</p>
+      <div class="testimonial-author">Louise Holmes</div>
+      <div class="testimonial-role">Chief of Staff & Delivery Consultant</div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="quote-mark">"</div>
+      <p class="testimonial-text">Andy is a confident and enthusiastic individual who is a pleasure to do business with. His professional and positive approach to recruitment and his interest in our business has ensured that we have recruited the right people at the right time. His honesty is refreshing and something that is rare in today's business world.</p>
+      <div class="testimonial-author">Mathew Carr</div>
+      <div class="testimonial-role">IT Change & Development Manager · Whistl UK Ltd</div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="quote-mark">"</div>
+      <p class="testimonial-text">I have made use of Andy's services on a number of recruitment campaigns, looking for senior roles. Andy makes sure that he understands my full requirements and has never failed to deliver. Andy sticks to the requirements and doesn't inundate you with CVs that don't match the criteria. Just what you expect and need from a professional recruiter.</p>
+      <div class="testimonial-author">Martin Shield</div>
+      <div class="testimonial-role">Former Head of IT Business Systems · Yusen Logistics (UK)</div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="quote-mark">"</div>
+      <p class="testimonial-text">I have worked with Andy on a number of assignments and have always found him to be very professional and willing to work to and above what is required — even when there is 'nothing in it for him'. Good to see.</p>
+      <div class="testimonial-author">Phil Hallam</div>
+      <div class="testimonial-role">Testing Specialist</div>
+    </div>
+
+  </div>
+  <p style="font-size: 12px; color: rgba(255,255,255,0.25); margin-top: 1.5rem; text-align: center;">All recommendations sourced from LinkedIn · <a href="https://linkedin.com/in/andrewbasham89/" target="_blank" style="color: var(--blue-200); text-decoration: none;">View full profile</a></p>
+</section>
+
+<hr class="section-divider">
+
+<section id="about">
+  <div class="section-label">Beyond the CV</div>
+  <div class="section-title">About me</div>
+  <div class="about-grid">
+    <div>
+      <p class="about-text">I started my career on the technical side — helpdesk, desktop support, client engineering — before making the move into recruitment. That background gives me something rare: a genuine understanding of the roles I hire for. When I'm speaking with a software engineer or a data architect, I know what they actually do.</p>
+      <br>
+      <p class="about-text">Over 13+ years I've worked across agency and in-house, from FTSE 250 environments to fast-moving SaaS start-ups. I care deeply about candidate experience, fair and structured hiring processes, and building talent functions that genuinely add value to a business — not just fill seats.</p>
+    </div>
+    <div>
+      <div style="margin-bottom: 1.5rem; font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.35);">When I'm not recruiting</div>
+      <div class="hobbies-grid">
+        <div class="hobby-chip">🏋️ Gym & classes</div>
+        <div class="hobby-chip">🏓 Padel tennis</div>
+        <div class="hobby-chip">⛳ Golf</div>
+        <div class="hobby-chip">✈️ Travelling</div>
+        <div class="hobby-chip">⚽ Birmingham City FC</div>
+        <div class="hobby-chip">🎸 Oasis fan</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section id="education">
+  <div class="section-label">Foundations</div>
+  <div class="section-title">Education & certifications</div>
+  <div class="edu-grid" style="margin-bottom: 2rem;">
+    <div class="edu-item">
+      <div class="edu-year">2007</div>
+      <div class="edu-name">Zenos IT Academy</div>
+      <div class="edu-sub">IT Training & Certification</div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-year">2005 – 2006</div>
+      <div class="edu-name">Park Hall Sixth Form</div>
+      <div class="edu-sub">A-Levels</div>
+    </div>
+  </div>
+  <div class="section-label" style="margin-bottom: 1rem;">Professional certifications</div>
+  <div class="cert-list">
+    <span class="cert-badge">Microsoft Certified Professional (MCP)</span>
+    <span class="cert-badge">CompTIA A+</span>
+    <span class="cert-badge">NVQ IT Diploma</span>
+    <span class="cert-badge">FA Level 1</span>
+  </div>
+</section>
+
+<div class="contact-section" id="contact">
+  <div class="contact-title">Let's connect</div>
+  <p class="contact-sub">Open to new opportunities, collaborations, and interesting conversations.</p>
+  <div class="contact-links">
+    <a href="/cdn-cgi/l/email-protection#2d6c4f4c5e454c401d1c1d6d4a404c4441034e4240" class="contact-link">📧 <span class="__cf_email__" data-cfemail="65240704160d0408555455250208040c094b060a08">[email&#160;protected]</span></a>
+    <a href="https://linkedin.com/in/andrewbasham89/" target="_blank" class="contact-link">💼 LinkedIn</a>
+    <a href="tel:07711080208" class="contact-link">📱 07711 080208</a>
+  </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  function downloadCV() {
+    alert('To enable this button, host your PDF CV somewhere (e.g. Google Drive) and replace this alert with: window.open("YOUR_PDF_URL")');
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.timeline-item').forEach(el => observer.observe(el));
+
+  const skillObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        document.querySelectorAll('.skill-bar-fill').forEach(bar => {
+          const pct = bar.getAttribute('data-pct');
+          setTimeout(() => { bar.style.width = pct 
